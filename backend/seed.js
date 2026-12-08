@@ -29,10 +29,10 @@ const seedData = async () => {
     const agentPassword = await bcrypt.hash('agent123', salt);
 
     await Customer.findOneAndUpdate(
-      { email: 'aarav@swiftparcel.in' },
+      { email: 'preet@swiftparcel.in' },
       {
-        name: 'Aarav Patel',
-        email: 'aarav@swiftparcel.in',
+        name: 'Preet Makadia',
+        email: 'preet@swiftparcel.in',
         password: customerPassword,
         phone: '9876543210',
         role: 'customer'

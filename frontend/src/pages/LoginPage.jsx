@@ -113,7 +113,7 @@ export default function LoginPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                placeholder="Aarav Patel"
+                placeholder="Preet Makadia"
               />
             </div>
 
@@ -144,7 +144,7 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            placeholder="aarav@swiftparcel.in"
+            placeholder="preet@swiftparcel.in"
           />
         </div>
 

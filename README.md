@@ -79,7 +79,7 @@ SwiftParcel is a full-stack courier booking, tracking, and hub management platfo
    npm run seed
    ```
    Seeded demo credentials:
-   - **Customer:** `aarav@swiftparcel.in` / `password123` (`role: "customer"`)
+   - **Customer:** `preet@swiftparcel.in` / `password123` (`role: "customer"`)
    - **Agent:** `agent@swiftparcel.in` / `agent123` (`role: "agent"`)
 
 ---

@@ -115,8 +115,8 @@ The React app runs at `http://localhost:5173`.
 
 | Build Configuration | Main JS Bundle File | Main JS Bundle Size | Separate `AgentPanel` Chunk |
 | --- | --- | --- | --- |
-| **Before lazy loading** | `dist/assets/index-CYmpxMNG.js` | **178.77 kB** (gzip: 57.38 kB) | None (bundled into main JS) |
-| **After lazy loading** | `dist/assets/index-GKGtq0wd.js` | **177.76 kB** (gzip: 57.44 kB) | `dist/assets/AgentPanel-BCYa_GQq.js` (**2.30 kB**, gzip: 1.08 kB) |
+| **Before lazy loading** | `dist/assets/index-C63E5QTb.js` | **180.77 kB** (gzip: 57.78 kB) | None (bundled into main JS) |
+| **After lazy loading** | `dist/assets/index-Ck5kJ4_D.js` | **179.38 kB** (gzip: 57.83 kB) | `dist/assets/AgentPanel-CL-0VFPC.js` (**2.68 kB**, gzip: 1.08 kB) |
 
 ---
 

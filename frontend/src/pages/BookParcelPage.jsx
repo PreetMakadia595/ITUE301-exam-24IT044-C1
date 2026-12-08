@@ -50,6 +50,8 @@ export default function BookParcelPage() {
       ? Math.round((50 + 20 * numericWeight) * (serviceType === 'express' ? 1.5 : 1))
       : 0;
 
+  const selectedHub = hubs.find((h) => h._id === originHubId);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -94,11 +96,26 @@ export default function BookParcelPage() {
   };
 
   return (
-    <div className="card" style={{ maxWidth: '580px', margin: '0 auto' }}>
-      <h1 className="page-title">Book a Parcel</h1>
-      <p className="page-subtitle" style={{ marginBottom: '1.25rem' }}>
-        Enter shipment details to receive an instant rate estimate and tracking ID.
-      </p>
+    <div className="card" style={{ maxWidth: '620px', margin: '0 auto' }}>
+      <div className="waybill-banner">
+        <div>
+          <h1 className="page-title">Book a Parcel</h1>
+          <p className="page-subtitle">
+            Enter shipment details to receive an instant rate estimate and tracking ID.
+          </p>
+        </div>
+        <span className="waybill-stamp">AIRBILL</span>
+      </div>
+
+      <div className="route-preview">
+        <span>
+          <strong>From:</strong> {selectedHub ? selectedHub.city : 'Origin Hub'}
+        </span>
+        <span className="route-arrow">&#9992; &mdash;&mdash;&rarr;</span>
+        <span>
+          <strong>To:</strong> {destinationCity.trim() || 'Destination City'}
+        </span>
+      </div>
 
       {error && <div className="alert alert-error">{error}</div>}
       {bookedTrackingId && (
@@ -144,43 +161,45 @@ export default function BookParcelPage() {
           />
         </div>
 
-        <div className="form-group">
-          <label className="form-label" htmlFor="weightKg">
-            Weight (kg) — 0.1 to 30 kg
-          </label>
-          <input
-            id="weightKg"
-            type="number"
-            step="0.1"
-            min="0.1"
-            max="30"
-            className="form-control"
-            value={weightKg}
-            onChange={(e) => setWeightKg(e.target.value)}
-            required
-          />
-        </div>
+        <div className="form-row-2">
+          <div className="form-group">
+            <label className="form-label" htmlFor="weightKg">
+              Weight (kg) — 0.1 to 30 kg
+            </label>
+            <input
+              id="weightKg"
+              type="number"
+              step="0.1"
+              min="0.1"
+              max="30"
+              className="form-control"
+              value={weightKg}
+              onChange={(e) => setWeightKg(e.target.value)}
+              required
+            />
+          </div>
 
-        <div className="form-group">
-          <label className="form-label" htmlFor="serviceType">
-            Service Type
-          </label>
-          <select
-            id="serviceType"
-            className="form-control"
-            value={serviceType}
-            onChange={(e) => setServiceType(e.target.value)}
-          >
-            <option value="standard">Standard (₹50 + ₹20/kg)</option>
-            <option value="express">Express (1.5× Standard)</option>
-          </select>
+          <div className="form-group">
+            <label className="form-label" htmlFor="serviceType">
+              Service Type
+            </label>
+            <select
+              id="serviceType"
+              className="form-control"
+              value={serviceType}
+              onChange={(e) => setServiceType(e.target.value)}
+            >
+              <option value="standard">Standard (₹50 + ₹20/kg)</option>
+              <option value="express">Express (1.5× Standard)</option>
+            </select>
+          </div>
         </div>
 
         <div className="estimate-box">
           <span>Estimated charge: ₹{estimatedCharge}</span>
-          <small style={{ fontWeight: 500 }}>
+          <span className="estimate-pill">
             {serviceType === 'express' ? 'Express 1.5×' : 'Standard Rate'}
-          </small>
+          </span>
         </div>
 
         <button type="submit" className="btn btn-primary btn-block" disabled={submitting || loadingHubs}>

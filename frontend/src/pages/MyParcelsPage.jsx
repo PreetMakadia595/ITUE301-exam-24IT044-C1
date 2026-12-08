@@ -97,6 +97,11 @@ export default function MyParcelsPage() {
       ? parcels
       : parcels.filter((parcel) => parcel.status === statusFilter);
 
+  const activeCount = parcels.filter((p) =>
+    ['booked', 'in-transit', 'out-for-delivery'].includes(p.status)
+  ).length;
+  const deliveredCount = parcels.filter((p) => p.status === 'delivered').length;
+
   return (
     <div>
       <div className="page-header">
@@ -123,6 +128,23 @@ export default function MyParcelsPage() {
           </select>
         </div>
       </div>
+
+      {!loading && parcels.length > 0 && (
+        <div className="stats-strip">
+          <div className="stat-tile">
+            <span>Total Shipments</span>
+            <strong>{parcels.length}</strong>
+          </div>
+          <div className="stat-tile">
+            <span>Active Bookings</span>
+            <strong style={{ color: '#2563eb' }}>{activeCount}</strong>
+          </div>
+          <div className="stat-tile">
+            <span>Delivered</span>
+            <strong style={{ color: '#16a34a' }}>{deliveredCount}</strong>
+          </div>
+        </div>
+      )}
 
       {error && <div className="alert alert-error">{error}</div>}
 

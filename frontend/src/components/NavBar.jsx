@@ -15,7 +15,11 @@ export default function NavBar() {
     <header className="navbar">
       <div className="navbar-inner">
         <Link to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'} className="brand">
+          <span className="brand-mark" aria-hidden="true">
+            &#128230;
+          </span>
           <span>SwiftParcel</span>
+          <span className="brand-tag">Courier</span>
         </Link>
 
         <nav className="nav-links">

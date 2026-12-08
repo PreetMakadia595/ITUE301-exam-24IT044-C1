@@ -37,14 +37,27 @@ export default function AgentPanel() {
   };
 
   return (
-    <div className="card" style={{ maxWidth: '640px', margin: '0 auto' }}>
-      <h1 className="page-title">Delivery Agent Operations Panel</h1>
-      <p className="page-subtitle" style={{ marginBottom: '1.25rem' }}>
-        Authorized workspace for parcel status progression and hub operations.
-      </p>
+    <div className="card" style={{ maxWidth: '660px', margin: '0 auto' }}>
+      <div className="waybill-banner">
+        <div>
+          <h1 className="page-title">Delivery Agent Operations Panel</h1>
+          <p className="page-subtitle">
+            Authorized workspace for parcel status progression and hub operations.
+          </p>
+        </div>
+        <span className="waybill-stamp">DISPATCH</span>
+      </div>
 
-      <div className="alert alert-success" style={{ background: '#f8fafc', color: '#334155', borderColor: '#cbd5e1' }}>
-        <strong>Status Progression Workflow:</strong> booked &rarr; in-transit &rarr; out-for-delivery &rarr; delivered
+      <div className="flow-stepper">
+        <span className="flow-step">booked</span>
+        <span className="flow-arrow">&rarr;</span>
+        <span className="flow-step">in-transit</span>
+        <span className="flow-arrow">&rarr;</span>
+        <span className="flow-step">out-for-delivery</span>
+        <span className="flow-arrow">&rarr;</span>
+        <span className="flow-step" style={{ background: '#dcfce7', color: '#166534' }}>
+          delivered
+        </span>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
@@ -83,7 +96,7 @@ export default function AgentPanel() {
           </select>
         </div>
 
-        <button type="submit" className="btn btn-primary">
+        <button type="submit" className="btn btn-primary btn-block">
           Update Parcel Status
         </button>
       </form>

@@ -21,6 +21,7 @@ export default function ParcelCard({
     <article className="parcel-card">
       <div className="parcel-card-header">
         <div>
+          <span className="tracking-label">Waybill / Tracking ID</span>
           <span className="tracking-id">{trackingId}</span>
         </div>
         <div className="badge-row">
@@ -51,7 +52,10 @@ export default function ParcelCard({
       </div>
 
       <div className="parcel-card-footer">
-        <span className="charge-amount">₹{charge}</span>
+        <div>
+          <span className="charge-label">Total Charge</span>
+          <span className="charge-amount">₹{charge}</span>
+        </div>
         {status === 'booked' && (
           <button
             type="button"

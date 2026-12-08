@@ -62,111 +62,118 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="card auth-card">
-      <div className="tab-switch">
-        <button
-          type="button"
-          className={`tab-btn ${mode === 'login' ? 'active' : ''}`}
-          onClick={() => {
-            setMode('login');
-            setError('');
-          }}
-        >
-          Login
-        </button>
-        <button
-          type="button"
-          className={`tab-btn ${mode === 'register' ? 'active' : ''}`}
-          onClick={() => {
-            setMode('register');
-            setError('');
-            setSuccessMsg('');
-          }}
-        >
-          Register
-        </button>
+    <div className="auth-wrapper">
+      <div className="card auth-card card-accent-top">
+        <div className="auth-hero-strip">
+          <span>&#128666; SwiftParcel Express Network</span>
+          <span>Live Hub Tracking</span>
+        </div>
+
+        <div className="tab-switch">
+          <button
+            type="button"
+            className={`tab-btn ${mode === 'login' ? 'active' : ''}`}
+            onClick={() => {
+              setMode('login');
+              setError('');
+            }}
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            className={`tab-btn ${mode === 'register' ? 'active' : ''}`}
+            onClick={() => {
+              setMode('register');
+              setError('');
+              setSuccessMsg('');
+            }}
+          >
+            Register
+          </button>
+        </div>
+
+        <h1 className="page-title" style={{ marginBottom: '0.25rem' }}>
+          {mode === 'login' ? 'Welcome back' : 'Create customer account'}
+        </h1>
+        <p className="page-subtitle" style={{ marginBottom: '1.25rem' }}>
+          {mode === 'login'
+            ? 'Sign in to book and track your SwiftParcel shipments.'
+            : 'Register to start booking parcels online.'}
+        </p>
+
+        {error && <div className="alert alert-error">{error}</div>}
+        {successMsg && <div className="alert alert-success">{successMsg}</div>}
+
+        <form onSubmit={handleSubmit}>
+          {mode === 'register' && (
+            <>
+              <div className="form-group">
+                <label className="form-label" htmlFor="name">
+                  Full Name
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  className="form-control"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  placeholder="Preet Makadia"
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" htmlFor="phone">
+                  Phone Number (10 digits)
+                </label>
+                <input
+                  id="phone"
+                  type="tel"
+                  className="form-control"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="9876543210"
+                />
+              </div>
+            </>
+          )}
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="email">
+              Email Address
+            </label>
+            <input
+              id="email"
+              type="email"
+              className="form-control"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              placeholder="preet@swiftparcel.in"
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="password">
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              className="form-control"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              placeholder="••••••••"
+            />
+          </div>
+
+          <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
+            {loading ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
+          </button>
+        </form>
       </div>
-
-      <h1 className="page-title" style={{ marginBottom: '0.25rem' }}>
-        {mode === 'login' ? 'Welcome back' : 'Create customer account'}
-      </h1>
-      <p className="page-subtitle" style={{ marginBottom: '1.25rem' }}>
-        {mode === 'login'
-          ? 'Sign in to book and track your SwiftParcel shipments.'
-          : 'Register to start booking parcels online.'}
-      </p>
-
-      {error && <div className="alert alert-error">{error}</div>}
-      {successMsg && <div className="alert alert-success">{successMsg}</div>}
-
-      <form onSubmit={handleSubmit}>
-        {mode === 'register' && (
-          <>
-            <div className="form-group">
-              <label className="form-label" htmlFor="name">
-                Full Name
-              </label>
-              <input
-                id="name"
-                type="text"
-                className="form-control"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                placeholder="Preet Makadia"
-              />
-            </div>
-
-            <div className="form-group">
-              <label className="form-label" htmlFor="phone">
-                Phone Number (10 digits)
-              </label>
-              <input
-                id="phone"
-                type="tel"
-                className="form-control"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="9876543210"
-              />
-            </div>
-          </>
-        )}
-
-        <div className="form-group">
-          <label className="form-label" htmlFor="email">
-            Email Address
-          </label>
-          <input
-            id="email"
-            type="email"
-            className="form-control"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            placeholder="preet@swiftparcel.in"
-          />
-        </div>
-
-        <div className="form-group">
-          <label className="form-label" htmlFor="password">
-            Password
-          </label>
-          <input
-            id="password"
-            type="password"
-            className="form-control"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            placeholder="••••••••"
-          />
-        </div>
-
-        <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
-          {loading ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
-        </button>
-      </form>
     </div>
   );
 }
